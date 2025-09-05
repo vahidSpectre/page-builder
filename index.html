@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحه ساز</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <aside id="left-sidebar" class="sidebar">
+            <div id="style-panel" class="panel" style="display: none;">
+                <h2>تنظیمات</h2>
+                
+                <div id="element-settings">
+                    <label for="text-content">متن</label>
+                    <input type="text" id="text-content">
+
+                    <div id="image-src-container" style="display: none;">
+                        <label for="image-src">آدرس تصویر</label>
+                        <div class="input-group">
+                            <input type="text" id="image-src" placeholder="یک URL وارد کنید...">
+                            <button id="upload-image-btn" class="upload-btn">آپلود</button>
+                            <input type="file" id="image-upload-input" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+
+                    <label for="font-size">اندازه فونت (px)</label>
+                    <input type="number" id="font-size" min="1">
+
+                    <label for="color">رنگ متن</label>
+                    <input type="color" id="color">
+
+                    <label for="bg-color">رنگ پس‌زمینه</label>
+                    <input type="color" id="bg-color">
+                    
+                    <label for="padding">فاصله داخلی (padding)</label>
+                    <input type="text" id="padding" placeholder="مثال: 10px یا 5px 10px">
+
+                    <label for="margin">فاصله خارجی (margin)</label>
+                    <input type="text" id="margin" placeholder="مثال: 10px یا 5px 10px">
+
+                    <label for="border-radius">گردی لبه‌ها (px)</label>
+                    <input type="number" id="border-radius" min="0">
+
+                    <label for="width">عرض</label>
+                    <input type="text" id="width" placeholder="مثال: 50% یا 200px">
+                    
+                    <label for="height">ارتفاع</label>
+                    <input type="text" id="height" placeholder="مثال: 100px">
+
+                    <div id="alignment-controls" style="display: none;">
+                        <label>چینش</label>
+                        <div class="btn-group">
+                            <button data-align="start">راست</button>
+                            <button data-align="center">وسط</button>
+                            <button data-align="end">چپ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="carousel-settings" style="display: none;">
+                    <label>اسلایدها</label>
+                    <div id="carousel-slides-list">
+                        <!-- Dynamic slide inputs will go here -->
+                    </div>
+                    <button id="add-slide-btn" class="add-btn">افزودن اسلاید</button>
+
+                    <div class="setting-row">
+                        <label for="carousel-autoplay">پخش خودکار</label>
+                        <input type="checkbox" id="carousel-autoplay">
+                    </div>
+                    <div class="setting-row">
+                        <label for="carousel-duration">مدت زمان اسلاید (ثانیه)</label>
+                        <input type="number" id="carousel-duration" min="1" value="3">
+                    </div>
+                </div>
+
+                <div id="row-settings" style="display: none;">
+                    <label for="row-min-height">حداقل ارتفاع (px)</label>
+                    <input type="number" id="row-min-height" min="20">
+                </div>
+                
+                <button id="delete-item">حذف</button>
+            </div>
+        </aside>
+
+        <section id="page-canvas" class="page-canvas">
+            <p class="placeholder">برای شروع، یک طرح‌بندی از نوار ابزار سمت راست بکشید و اینجا رها کنید.</p>
+        </section>
+
+        <aside id="right-sidebar" class="sidebar">
+            <div class="panel">
+                <h2>طرح‌بندی‌ها</h2>
+                <div class="layout-list">
+                    <div class="layout-item" draggable="true" data-type="layout" data-layout="1">
+                        <div class="layout-preview"><div class="c" style="flex:1"></div></div>
+                    </div>
+                    <div class="layout-item" draggable="true" data-type="layout" data-layout="1-1">
+                        <div class="layout-preview"><div class="c" style="flex:1"></div><div class="c" style="flex:1"></div></div>
+                    </div>
+                    <div class="layout-item" draggable="true" data-type="layout" data-layout="1-1-1">
+                        <div class="layout-preview"><div class="c" style="flex:1"></div><div class="c" style="flex:1"></div><div class="c" style="flex:1"></div></div>
+                    </div>
+                    <div class="layout-item" draggable="true" data-type="layout" data-layout="1-2">
+                        <div class="layout-preview"><div class="c" style="flex:1"></div><div class="c" style="flex:2"></div></div>
+                    </div>
+                    <div class="layout-item" draggable="true" data-type="layout" data-layout="2-1">
+                        <div class="layout-preview"><div class="c" style="flex:2"></div><div class="c" style="flex:1"></div></div>
+                    </div>
+                     <div class="layout-item" draggable="true" data-type="layout" data-layout="1-1-1-1">
+                        <div class="layout-preview"><div class="c" style="flex:1"></div><div class="c" style="flex:1"></div><div class="c" style="flex:1"></div><div class="c" style="flex:1"></div></div>
+                    </div>
+                    <div class="layout-item" draggable="true" data-type="layout" data-layout="1-3">
+                        <div class="layout-preview"><div class="c" style="flex:1"></div><div class="c" style="flex:3"></div></div>
+                    </div>
+                    <div class="layout-item" draggable="true" data-type="layout" data-layout="3-1">
+                        <div class="layout-preview"><div class="c" style="flex:3"></div><div class="c" style="flex:1"></div></div>
+                    </div>
+                    <div class="layout-item" draggable="true" data-type="layout" data-layout="1-2-1">
+                        <div class="layout-preview"><div class="c" style="flex:1"></div><div class="c" style="flex:2"></div><div class="c" style="flex:1"></div></div>
+                    </div>
+                    <div class="layout-item" draggable="true" data-type="layout" data-layout="1-1-2">
+                        <div class="layout-preview"><div class="c" style="flex:1"></div><div class="c" style="flex:1"></div><div class="c" style="flex:2"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel">
+                <h2>المان‌ها</h2>
+                <div class="element-list">
+                    <div class="element-item" draggable="true" data-type="element" data-element="h1">تیتر</div>
+                    <div class="element-item" draggable="true" data-type="element" data-element="p">پاراگراف</div>
+                    <div class="element-item" draggable="true" data-type="element" data-element="button">دکمه</div>
+                    <div class="element-item" draggable="true" data-type="element" data-element="img">تصویر</div>
+                    <div class="element-item" draggable="true" data-type="element" data-element="carousel">اسلایدر تصویر</div>
+                    <div class="element-item" draggable="true" data-type="element" data-element="div">کانتینر</div>
+                    <div class="element-item" draggable="true" data-type="element" data-element="a">لینک</div>
+                    <div class="element-item" draggable="true" data-type="element" data-element="input">ورودی متنی</div>
+                    <div class="element-item" draggable="true" data-type="element" data-element="textarea">ناحیه متنی</div>
+                </div>
+            </div>
+        </aside>
+    </main>
+    <footer class="code-output">
+        <div class="footer-actions">
+            <button id="preview-btn" class="action-btn">پیش‌نمایش در تب جدید</button>
+        </div>
+        <div class="code-container">
+            <div class="code-box">
+                <h2>کد HTML</h2>
+                <textarea id="html-code" readonly dir="ltr"></textarea>
+                <button class="copy-btn" data-target="html-code">کپی کد HTML</button>
+            </div>
+            <div class="code-box">
+                <h2>کد CSS</h2>
+                <textarea id="css-code" readonly dir="ltr"></textarea>
+                <button class="copy-btn" data-target="css-code">کپی کد CSS</button>
+            </div>
+        </div>
+    </footer>
+    <script src="index.js"></script>
+</body>
+</html>
